@@ -2,7 +2,10 @@ import br.com.alura.screenmatch.modelos.calculos.CalculadoraDeTempo;
 import br.com.alura.screenmatch.modelos.calculos.FiltroRecomendacao;
 import br.com.alura.screenmatch.modelos.modelos.Episodio;
 import br.com.alura.screenmatch.modelos.modelos.Filme;
+import br.com.alura.screenmatch.modelos.modelos.Pessoa;
 import br.com.alura.screenmatch.modelos.modelos.Serie;
+
+import java.util.ArrayList;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -53,5 +56,49 @@ public class Main {
         episodio.setSerie(lost);
         episodio.setTotalVisualizacoes(300);
         filtro.filtra(episodio);
+
+        System.out.println("-----------------------------------------------------------------");
+        var filmeDaBruna = new Filme();
+        filmeDaBruna.setNome("Bruna");
+        filmeDaBruna.setDuracaoEmMinutos(200);
+        filmeDaBruna.setAnoDeLancamento(2016);
+        filmeDaBruna.avalia(10);
+
+        ArrayList<Filme> listaDeFilmes = new ArrayList<>();
+        listaDeFilmes.add(filmeDaBruna);
+        listaDeFilmes.add(outro);
+        listaDeFilmes.add(favorito);
+        System.out.println("Tamanho da lista: " + listaDeFilmes.size());
+        System.out.println("Primeiro Filme: " + listaDeFilmes.get(0).getNome());
+        System.out.println(listaDeFilmes);
+
+        System.out.println("-----------------------------------------------------------------");
+        Pessoa pessoa1 = new Pessoa();
+        pessoa1.setNome("Julia");
+        pessoa1.setIdade(19);
+        pessoa1.setProfissao("Desenvolvedora Fullstack");
+
+        Pessoa pessoa2 = new Pessoa();
+        pessoa2.setNome("Roberta Oliver");
+        pessoa2.setIdade(22);
+        pessoa2.setProfissao("Desenvolvedora Fullstack");
+
+        Pessoa pessoa3 = new Pessoa();
+        pessoa3.setNome("Robson");
+        pessoa3.setIdade(30);
+        pessoa3.setProfissao("Desenvolvedora Fullstack Senior");
+
+        ArrayList<Pessoa> listaDePessoas = new ArrayList<>();
+        listaDePessoas.add(pessoa1);
+        listaDePessoas.add(pessoa2);
+        listaDePessoas.add(pessoa3);
+        System.out.println("Lista de pessoas completa: ");
+        for (Pessoa pessoa: listaDePessoas){
+            System.out.println(pessoa);
+            System.out.println("--------------------");
+        }
+
+        System.out.println("Tamanho da lista de Pessoas: " + listaDePessoas.size());
+        System.out.println("Primeiro Pessoa: " + listaDePessoas.get(0).getNome());
     }
 }
